@@ -1,0 +1,56 @@
+name: Publish reviewed v1.2.2 release
+
+# Run only on the initial addition of this file to the reviewed source commit.
+# Subsequent pushes cannot implicitly publish a new release.
+'on':
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-reviewed.yml']
+
+permissions: {}
+
+jobs:
+  release:
+    if: github.repository == 'BenJaminL11-AU/BenjiLabs-URLMap' && github.event.before == '33db2f06b9fb1a37ddc514d7dd5f4043b76c9e3f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      SOURCE_COMMIT: '33db2f06b9fb1a37ddc514d7dd5f4043b76c9e3f'
+      ASSET: 'BenjiLabs-URLMap-1.2.2.jar'
+    steps:
+      - name: Check out the reviewed public source
+        run: |
+          git init -q
+          git fetch --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$SOURCE_COMMIT"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+      - name: Build and run all checks on Java 25
+        run: |
+          export JAVA_HOME="$JAVA_HOME_25_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ./gradlew --no-daemon clean build
+          echo "2aedaf8a0377477f09d7c4b8d2d5f9cbebe9a1d7fd1d352ef6782631376428d4  build/libs/$ASSET" | sha256sum -c -
+      - name: Publish the verified JAR and release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > "$RUNNER_TEMP/release.md" <<'NOTES'
+          Turns direct HTTPS images into persistent in-game maps with fit, crop and stretch modes.
+
+          ## What changed
+
+          - Image requests have a configurable 10-second cooldown per player. Downloads use OkHttp 5.5.1 and the plugin checks the original map and selected slot again before giving the result.
+          - Each joining player gets one private load message. Set `show-load-message` to `false` to hide it.
+          - Optional background checks compare stable GitHub release tags. Operator alerts are enabled only when update checking is switched on and a newer release has been detected.
+
+          ## Installation
+
+          Use Java 25 and Paper 26.4. Back up your world and plugins, stop Paper and replace earlier URLMap JARs with `BenjiLabs-URLMap-1.2.2.jar`. Keep the data folders and restart. See the [project README](https://github.com/BenJaminL11-AU/BenjiLabs-URLMap#readme) for configuration and permissions.
+
+          Built against Paper API 26.4 build 64 alpha. Automated checks covered startup, data migration and join messages using simulated server services. Test on a staging server before deploying to a live world.
+
+          **SHA-256** `2aedaf8a0377477f09d7c4b8d2d5f9cbebe9a1d7fd1d352ef6782631376428d4`
+          NOTES
+          gh release create v1.2.2 "build/libs/$ASSET" --repo "$GITHUB_REPOSITORY" --target "$SOURCE_COMMIT" --title "BenjiLabs-URLMap v1.2.2" --notes-file "$RUNNER_TEMP/release.md" --latest
