@@ -1,0 +1,14 @@
+BenjiLabs-URLMap includes the following third-party dependencies.
+
+OkHttp 5.5.1 and Okio 3.18.1, Square, Inc. and contributors
+https://github.com/square/okhttp
+https://github.com/square/okio
+
+Kotlin standard library 2.2.21 and annotations 13.0, JetBrains and contributors
+https://github.com/JetBrains/kotlin
+https://github.com/JetBrains/java-annotations
+
+The Apache License 2.0 for these libraries is included in META-INF/LICENSE.
+OkHttp includes data derived from the Public Suffix List, available at
+https://publicsuffix.org/list/ under the Mozilla Public License 2.0.
+https://www.mozilla.org/MPL/2.0/

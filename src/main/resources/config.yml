@@ -1,0 +1,24 @@
+# Exact trusted HTTPS hosts only. Restart after editing.
+hosts:
+  - i.imgur.com
+  - images.unsplash.com
+  - upload.wikimedia.org
+  - cdn.discordapp.com
+  - media.discordapp.net
+  - i.postimg.cc
+  - i.ibb.co
+  - raw.githubusercontent.com
+allow-all: false
+# Minimum delay between image requests by the same player. Set to 0 to disable.
+cooldown-seconds: 10
+
+# Send one private chat line to the joining player.
+show-load-message: true
+
+# Enable after publishing a stable GitHub release with a vX.Y.Z tag.
+updates:
+  enabled: false
+  github-repository: 'BenJaminL11-AU/BenjiLabs-URLMap'
+  check-interval-hours: 6
+  # Only players with urlmap.update-notify see new versions.
+  notify-on-join: true

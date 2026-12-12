@@ -1,0 +1,21 @@
+name: BenjiLabs-URLMap
+version: '1.2.2'
+main: lab.URLMap
+api-version: '26.4'
+author: BenjiLabs
+website: https://github.com/BenJaminL11-AU/BenjiLabs-URLMap
+description: Create persistent in-game image maps from HTTPS links.
+provides: [URLMap]
+load: STARTUP
+commands:
+  urlmap:
+    usage: /urlmap <https-url> [fit|crop|stretch]
+    permission: urlmap.create
+permissions:
+  urlmap.create:
+    default: true
+  urlmap.admin:
+    default: op
+  urlmap.update-notify:
+    description: Show a notice on join when a newer release is available.
+    default: op
